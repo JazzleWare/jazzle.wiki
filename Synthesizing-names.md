@@ -86,6 +86,7 @@ var a;
   }) // E -> B: B.ref('a') = B.ref.a.lorrs += [E, E.ref.a.lorrs]
 } // B -> A: A.ref('a') = A.ref.a.lorrs += B.ref.a.lorrs
 // A.ref.a.lorrs ==> [E]
+```
 
 #Further comments on how the name synthesizer works
 the `synthName` thing, listed above, gives all the details on how name synthesis works; but in case it does not look intuitive to you, then this is how it actually works -- given a name <n>, it keeps renaming it to <n>1, <n>2, etc., until the following criteria are all met:

@@ -38,7 +38,7 @@ var l; // emitName=self:l
 
 #Some terminology
 ##Handover
-When a scope ends, all the references that have not been resolved in it are handed over to the parent scope, where they are reference again; for example:
+When a scope ends, all the references that have not been resolved in it are handed over to the parent scope, where they are referenced again; for example:
 ```js
 { // scope A:
   // A.unresolved: {}

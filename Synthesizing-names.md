@@ -17,7 +17,7 @@ var l; // emitName=self:l
 
 * a complex catch parameter is replace by a synthesized name; that synthesized name will not be added to the surrounding concrete scope's list of synthesized names, but the names that are contained in the original param are synthesized and added to the surrounding concrete scope's list of synthesized names.
 
-* name synthesis begins from the topmost scope; name synthesis is outline in the pseudo-code below:
+* name synthesis begins from the topmost scope; name synthesis is outlined in the pseudo-code below:
 ```js
   function synthName(n: name): name {
     var mustNotBe = [ownerScope.varNames, ownerScope.createMapForTheEmitNamesOfReferencedNames()];

@@ -89,8 +89,12 @@ var a;
 ```
 
 #Further comments on how the name synthesizer works
-the `synthName` thing, listed above, gives all the details on how name synthesis works; but in case it does not look intuitive to you, then this is how it actually works -- given a name <n>, it keeps renaming it to <n>1, <n>2, etc., until the following criteria are all met:
+the `synthName` thing, listed above, gives all the details on how name synthesis works; but in case it does not look intuitive to you, then this is how it actually works -- given a name `<n>`, it keeps renaming it to `<n>1`, `<n>2`, etc., until the following criteria are all met:
   * the synth name does not exist in the surrounding real scope's `varNames`
+  ** because it is where is is going to be added
   * the synth name does not exist in the list of the emit-names of the surrounding real scope's referenced names
+  ** because when it is added to the `varNames`, it must not cause the surrounding real scope's unresolved references to resolve
   * the synth name does not exist in the list of the emit-names of the current scope's referenced names
+  ** this is not necessary -- the referenced names in the current scope are either local non-synthesized names, in which case they are in the surrounding concerete scope's `varNames`, or they are local synthesized names, in which case they are also in the list of the surrounding concrete scope's `varNames`, or they are non-local names (i.e., they are not in the surrounding concrete scope's `varNames`), in which case they are in list of emit-names of the surrounding concrete scope's referenced names
   * the synth name does not exist in the `varNames` of any of the current binding's `lorrs` list
+  ** so that the synth name will not collide with the `varNames` in those scopes; please note that name synthesis has not yet been run on any of the scopes in that `lorrs` (because they all descend from the current scope, on which name synthesis is still running); consequently in any of those scope `varNames` still only contains the scope's `VarDeclaredNames`, which are all real non-synthesized names

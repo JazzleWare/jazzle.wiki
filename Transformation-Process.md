@@ -1,1 +1,0 @@
-Transformation is the stage in which "higher" level constructs/nodes (destructuring assignments, for example) are broken into constructs supported in the target language.

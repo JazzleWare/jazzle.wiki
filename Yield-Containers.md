@@ -23,7 +23,7 @@ A container's state range is the range of state values in which that container i
 it takes the form `[minState, maxState]`; for simple containers, `minState` is equal to `maxState`; for non-simple containers, `[minState, maxState]` is set by the container; in most cases, `minState` is the `minState` of the first descendant container, and `maxState` is the `maxState` of the last descendant container.
 
 ##Successor
-A container's successor is the container that will execute after it; for example,
+A container's successor is the container that will execute after it; `succ(container)` is the value of its `next` attribute (if it has one), or `succ(container.parent)` if it has no `next` attribute; for example,
 ```js
 if (yield 'test') 
   yield 'if'
@@ -35,14 +35,14 @@ yield 'succ'
 
 becomes:
 ```xml
-<if entry='a' next='l'>
-  <simple id='a' next='b'>yield 'test'</simple>
-  <test id='b'>sent</if-test>
-  <consequent entry='c'>
-    <simple id='c'>yield 'if'</simple>
+<if entry='a' next='l'> <!-- next: l -->
+  <simple id='a' next='b'>yield 'test'</simple>  <!-- next: 'b' -->
+  <test id='b'>sent</if-test> <!-- next: (irrelevant, but next(b) -> next(b.parent) -> l) -->
+  <consequent entry='c'> <!-- succ(this) -> succ(this.parent) -> l -->
+    <simple id='c'>yield 'if'</simple> <!-- succ(this) -> succ(this.parent) -->
   </consequent>
-  <alternate entry='e'>
-    <simple id='e'>yield 'else'</simple>
+  <alternate entry='e'>   <!-- succ(this) -> succ(this.parent) -> l -->
+    <simple id='e'>yield 'else'</simple> <!-- succ(this) -> succ(this.parent) -> l -->
   </alternate>
 </if>
 <simple id='l'>yield 'succ'</simple>

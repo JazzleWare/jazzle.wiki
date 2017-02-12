@@ -35,14 +35,24 @@ yield 'succ'
 
 becomes:
 ```xml
-<if entry='a' next='l'> <!-- next: l -->
-  <simple id='a' next='b'>yield 'test'</simple>  <!-- next: 'b' -->
-  <test id='b'>sent</if-test> <!-- next: (irrelevant, but next(b) -> next(b.parent) -> l) -->
-  <consequent entry='c'> <!-- succ(this) -> succ(this.parent) -> l -->
-    <simple id='c'>yield 'if'</simple> <!-- succ(this) -> succ(this.parent) -->
+<!-- next: l -->
+<if entry='a' next='l'>
+  <!-- next: 'b' -->
+  <simple id='a' next='b'>yield 'test'</simple>
+
+  <!-- next: (irrelevant, but next(b) -> next(b.parent) -> l) -->
+  <test id='b'>sent</if-test>
+
+  <!-- succ(this) -> succ(this.parent) -> l -->
+  <consequent entry='c'>
+    <!-- succ(this) -> succ(this.parent) -->
+    <simple id='c'>yield 'if'</simple>
   </consequent>
-  <alternate entry='e'>   <!-- succ(this) -> succ(this.parent) -> l -->
-    <simple id='e'>yield 'else'</simple> <!-- succ(this) -> succ(this.parent) -> l -->
+
+  <!-- succ(this) -> succ(this.parent) -> l -->
+  <alternate entry='e'>
+    <!-- succ(this) -> succ(this.parent) -> l -->
+    <simple id='e'>yield 'else'</simple>
   </alternate>
 </if>
 <simple id='l'>yield 'succ'</simple>

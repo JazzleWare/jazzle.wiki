@@ -57,3 +57,6 @@ becomes:
 </if>
 <simple id='l'>yield 'succ'</simple>
 ```
+
+##Container sets
+A container set is a facility to keep a linked list of the containers added to it, where the most recently added container's `next` is set to the current container getting added.

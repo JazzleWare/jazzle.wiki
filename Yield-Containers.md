@@ -16,7 +16,31 @@ container element they may contain.
 #Non-simple Containers
 A non-simple container is a YC whose children are other yield containers.
 
-#State range
+#Container attributes
+##State range
 A container's state range is the range of state values in which that container is in effect.
 
 it takes the form `[minState, maxState]`; for simple containers, `minState` is equal to `maxState`; for non-simple containers, `[minState, maxState]` is set by the container; in most cases, `minState` is the `minState` of the first descendant container, and `maxState` is the `maxState` of the last descendant container.
+
+##Successor
+A container's successor is the container that will execute after it; example:
+```js
+if (yield 'test') 
+  yield 'if'
+else 
+  yield 'else'
+
+yield 'succ'
+
+// becomes
+<if entry='a' next='l'>
+  <simple id='a' next='b'>yield 'test'</simple>
+  <test id='b'>sent</if-test>
+  <consequent entry='c'>
+    <simple id='c'>yield 'if'</simple>
+  </consequent>
+  <alternate entry='e'>
+    <simple id='e'>yield 'else'</simple>
+  </alternate>
+</if>
+<simple id='l'>yield 'succ'</simple>

@@ -41,7 +41,7 @@ becomes:
   <simple id='a' next='b'>yield 'test'</simple>
 
   <!-- next: (irrelevant, but next(b) -> next(b.parent) -> l) -->
-  <test id='b'>sent</if-test>
+  <test id='b'>sent</test>
 
   <!-- succ(this) -> succ(this.parent) -> l -->
   <consequent entry='c'>

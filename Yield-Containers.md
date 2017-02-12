@@ -23,7 +23,7 @@ A container's state range is the range of state values in which that container i
 it takes the form `[minState, maxState]`; for simple containers, `minState` is equal to `maxState`; for non-simple containers, `[minState, maxState]` is set by the container; in most cases, `minState` is the `minState` of the first descendant container, and `maxState` is the `maxState` of the last descendant container.
 
 ##Successor
-A container's successor is the container that will execute after it; example:
+A container's successor is the container that will execute after it; for example,
 ```js
 if (yield 'test') 
   yield 'if'
@@ -31,8 +31,10 @@ else
   yield 'else'
 
 yield 'succ'
+```
 
-// becomes
+becomes:
+```xml
 <if entry='a' next='l'>
   <simple id='a' next='b'>yield 'test'</simple>
   <test id='b'>sent</if-test>
@@ -44,3 +46,4 @@ yield 'succ'
   </alternate>
 </if>
 <simple id='l'>yield 'succ'</simple>
+```

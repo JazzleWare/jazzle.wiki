@@ -127,4 +127,6 @@ let a, b;
 * then, name synthesis is run on the catch-scope (please note that the catch parameter is not synthesized.) after that, the parameter is synthesized like an ordinary name, except that the criteria that must be met are these:
   * the synth name must not be in the catch-scope's `varNames`
   * the synth name must not be in the list of emit names of the catch-scope's referenced names
-please note that the synthsized catch parameter is **not** added to the surrounding concrete scope's `varNames` list.
+please note that the synthesized catch parameter is **not** added to the surrounding concrete scope's `varNames` list.
+
+**NOTE**: if the catch is part of a try/catch/finally whose yield-count is not 0, or else, the catch param is not Identifier, it has to get synthesized to be usable.

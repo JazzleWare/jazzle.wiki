@@ -28,3 +28,10 @@ while (false) {
   }
 }
 ```
+
+## testing references for the  tdz
+In every given scope, a lexical binding must only be tested for tdz when it is a `let` or `class` lexical (i.e, not a function lexical because it gets hoisted), and either:
+  * that scope effectively precedes that lexical binding's declaration, or,
+  * that scope is the same scope as the binding's, but the lexical variable's declaration has not yet been reached.
+
+In all the above cases, if the referencing scope has the same surrounding concrete scope as the binding, the test will effectively be a `tz` err and no actual check is needed, because we are sure it has indeed been tz-accessed.  

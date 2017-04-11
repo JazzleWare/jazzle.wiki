@@ -32,7 +32,7 @@ n               // -----------------> suck; Identifier's leading: [/* leading-ex
 this is not the ideal way though, and comments in things like `while /* this while */ (false) { /* this body */ }` will not be tracked even though they should, in some way; using specific comment array names like `preTestComments` for above case, as an example, might be a possible solution, i.e:
 ```js
 ({ type: 'WhileStatment',
-   test: { type: 'Literal', value: false'},
+   test: { type: 'Literal', value: false},
    body: { type: 'BlockStatement', body: [], innerBodyComments: [/* this body */], leadingComments: [], trailingComments: [] },
    preTestComments: [/* this while */],
    trailingComments: [],

@@ -3,18 +3,26 @@
  export class A { constructor() { this.B = B; } }
 
 
-// source: './b.js'
+`source: './b.js'`
+```js
  import {A} from './a.js';
  export class B extends A {}
+```
 
-// source: './main.js';
+`source: './main.js'`
+```js
  import './a.js';
  import './b.js';
+```
 
-// the bundle, if `import './a.js'` is run first:
+`the bundle, if import './a.js'' is run first`
+```js
   class B extends A {}
   class A { constructor() { this.B = B; }
+```
 
-// the bundle, if `import './b.js'` is run first:
+`the bundle, if import './b.js' is run first:`
+```js
   class A { constructor() { this.B = B; }
   class B extends A {}
+```

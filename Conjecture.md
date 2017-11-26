@@ -1,6 +1,8 @@
-// source: './a.js'
+`source: './a.js'`
+```js
  import {B} from './b.js';
  export class A { constructor() { this.B = B; } }
+```
 
 
 `source: './b.js'`
@@ -9,11 +11,13 @@
  export class B extends A {}
 ```
 
+
 `source: './main.js'`
 ```js
  import './a.js';
  import './b.js';
 ```
+
 
 `the bundle, if import './a.js'' is run first`
 ```js
